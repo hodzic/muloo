@@ -34,13 +34,14 @@ export function mount(el) {
   root = el;
   el.innerHTML = `
     <div class="practice">
+      <div class="cam" hidden><video class="cam-video" muted playsinline autoplay></video>
+        <button class="btn icon cam-flip" aria-label="Switch between front and back camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></button></div>
+      <div class="practice-side">
       <div class="score-toolbar"></div>
       <div class="score-stage" hidden></div>
       <div class="stage">
         <div class="rec-badge" hidden>● REC</div>
         <div class="count-in-overlay" hidden></div>
-        <div class="cam" hidden><video class="cam-video" muted playsinline autoplay></video>
-          <button class="btn icon cam-flip" aria-label="Switch between front and back camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></button></div>
         <div class="stage-timer">00:00</div>
         <div class="meter" aria-hidden="true">
           <div class="meter-track"><div class="meter-fill"></div><div class="meter-peak"></div></div>
@@ -59,6 +60,7 @@ export function mount(el) {
         </select>
         <button class="btn cam-toggle" aria-pressed="false" aria-label="Film with the camera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></svg></button>
         <button class="btn record">● Record</button>
+      </div>
       </div>
     </div>`;
   createMiniMetronome($('.metro-mini-slot', el), { flashTarget: $('.stage', el) });
@@ -183,6 +185,7 @@ function renderCam() {
   b.setAttribute('aria-pressed', on);
   b.disabled = isRecording();
   $('.cam', root).hidden = !cam;
+  $('.practice', root).classList.toggle('filming', !!cam);
   $('.cam-flip', root).disabled = isRecording();
 }
 

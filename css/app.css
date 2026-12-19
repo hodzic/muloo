@@ -333,21 +333,43 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 .stage .mic-message { background: var(--surface-2); }
 .gain { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
 .gain output { min-width: 48px; font-variant-numeric: tabular-nums; color: var(--text); }
-.practice > .warn { margin: 0; font-size: 14px; }
+.practice-side > .warn { margin: 0; font-size: 14px; }
 .record-row { display: flex; gap: 8px; }
 .record-row select { flex: 0 0 auto; }
 .btn.record { flex: 1; }
 .btn.record.active { background: var(--bad); border-color: var(--bad); color: #fff; }
 /* Filming: camera preview in the stage, toggle beside Record */
-.cam { position: relative; display: flex; justify-content: center; max-width: 100%; }
+/* The side wrapper only becomes a box in the landscape filming layout below. */
+.practice-side { display: contents; }
+.cam { position: relative; display: flex; justify-content: center; max-width: 100%; flex: none; }
 .cam-video { display: block; max-width: 100%; max-height: 32dvh; border-radius: 12px; background: #000; }
+.practice:has(.stage.compact) .cam-video { max-height: 18dvh; }
+@media (orientation: portrait) and (max-height: 800px) { .cam-video { max-height: 24dvh; } }
+.practice.filming .stage .hint { display: none; }
+.practice.filming .stage-timer { font-size: 48px; }
+.practice .score-toolbar, .practice .score-stage { order: -1; } /* above the camera in portrait */
 .cam-video.mirror { transform: scaleX(-1); }
 .cam-flip { position: absolute; right: 6px; bottom: 6px; background: color-mix(in srgb, #000 45%, transparent); color: #fff; border: none; }
-.stage.compact .cam-video { max-height: 56px; border-radius: 6px; }
-.stage.compact .cam-flip { display: none; }
 .btn.cam-toggle { flex: 0 0 auto; min-width: 56px; }
 .btn.cam-toggle svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .btn.cam-toggle.selected { color: var(--bad); border-color: var(--bad); }
+/* Filming on a phone held sideways: the picture fills the left, the controls
+   stack on the right, so Record and the picture are both on screen. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .practice.filming { flex-direction: row; gap: 12px; min-height: 0; }
+  .practice.filming > .cam { flex: 1 1 0; min-width: 0; align-self: stretch; }
+  .practice.filming .cam-video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+  .practice.filming .practice-side { display: flex; flex-direction: column; gap: 8px; flex: 0 0 min(44%, 380px); min-width: 0; }
+  .practice.filming .stage { min-height: 0; padding: 8px; gap: 6px; }
+  .practice.filming .stage-timer { font-size: 36px; line-height: 1; }
+  .practice.filming .score-stage { min-height: 100px; }
+  .practice.filming .meter { height: 16px; }
+  .practice.filming .btn.record { min-height: 52px; white-space: nowrap; }
+  .practice.filming .record-row select { flex: 1 1 0; min-width: 0; }
+  .practice.filming .metro.mini { padding: 4px 8px; }
+  .practice.filming .count-in-overlay { font-size: 72px; }
+  body:has(.practice.filming .stage.recording) .topbar { display: none; }
+}
 .is-recording .tabbar [data-tab="practice"] { color: var(--bad); }
 
 /* Recordings list */

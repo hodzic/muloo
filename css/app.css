@@ -361,14 +361,21 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
   .practice.filming .cam-video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
   .practice.filming .practice-side { display: flex; flex-direction: column; gap: 8px; flex: 0 0 min(44%, 380px); min-width: 0; }
   .practice.filming .stage { min-height: 0; padding: 8px; gap: 6px; }
-  .practice.filming .stage-timer { font-size: 36px; line-height: 1; }
+  .practice.filming .stage-timer { font-size: 30px; line-height: 1; }
   .practice.filming .score-stage { min-height: 100px; }
   .practice.filming .meter { height: 16px; }
   .practice.filming .btn.record { min-height: 52px; white-space: nowrap; }
   .practice.filming .record-row select { flex: 1 1 0; min-width: 0; }
   .practice.filming .metro.mini { padding: 4px 8px; }
   .practice.filming .count-in-overlay { font-size: 72px; }
-  body:has(.practice.filming .stage.recording) .topbar { display: none; }
+  body:has(.practice.filming) .topbar { display: none; }
+  main:has(.practice.filming) { padding-top: max(8px, env(safe-area-inset-top)); }
+  .view:has(> .practice.filming) { min-height: 0; }
+  .practice.filming { flex: 1 1 0; }
+  .practice.filming .stage { flex: 1 1 0; flex-direction: row; gap: 10px; padding: 6px 12px; }
+  .practice.filming .stage .rec-badge { position: static; }
+  .practice.filming .stage .meter { flex: 1; }
+  .practice.filming .ps-statusbar:has(.ps-status:empty) { display: none; }
 }
 .is-recording .tabbar [data-tab="practice"] { color: var(--bad); }
 
